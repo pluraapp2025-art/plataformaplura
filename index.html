@@ -47,6 +47,12 @@
 
       <button type="submit" class="btn-login">Entrar</button>
 
+      <p class="login-legal">
+        Ao acessar, você concorda com os <a href="legal/documento.html?doc=termos-de-uso">Termos de Uso</a>
+        e declara ciência da <a href="legal/documento.html?doc=politica-de-privacidade">Política de Privacidade</a>
+        e da <a href="legal/documento.html?doc=politica-de-cookies">Política de Cookies</a>.
+      </p>
+
       <div class="login-links">
         <!-- <a href="#" class="login-link" id="recoverLink">Recuperar senha</a> -->
         <a href="#" class="login-link" id="helpLink">Contatar ajuda</a>
@@ -56,13 +62,12 @@
 </div>
 
 <!-- ─── FOOTER ──────────────────────────────────────────── -->
-<footer>
-  <span>Plataforma de Gerenciamento de projeto</span>
-  <span>Criada por Master Educação LTDA.2026</span>
-</footer>
+<footer data-plura-footer data-home="index.html"></footer>
 
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="legal/legal-defaults.js"></script>
+<script src="legal/legal.js"></script>
 <script src="login.js"></script>
 </body>
 </html>
