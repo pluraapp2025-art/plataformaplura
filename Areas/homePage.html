@@ -40,6 +40,7 @@
   <a class="nav-item" href="#" data-section="financeiro">Financeiro</a>
   <a class="nav-item" href="#" data-section="diario-atividades">Diário de Atividades</a>
   <a class="nav-item" href="#" data-section="funcionalidades">Funcionalidades</a>
+  <a class="nav-item" href="#" data-section="termos">Termos e Condições</a>
 </nav>
 
 <!-- ─── SECTION: SOBRE ────────────────────────────────── -->
@@ -118,11 +119,15 @@
   </div>
 </section>
 
+<!-- ─── SECTION: TERMOS E CONDIÇÕES ──────────────────── -->
+<section id="section-termos" class="page-section" hidden>
+  <div class="main">
+    <div id="termos-content"></div>
+  </div>
+</section>
+
 <!-- ─── FOOTER ──────────────────────────────────────────── -->
-<footer>
-  <span>Plataforma de Gerenciamento de projeto</span>
-  <span>Criada por Master Educação LTDA.2026</span>
-</footer>
+<footer data-plura-footer data-home="homePage.html"></footer>
 
 <!-- ─── TOOLTIP (cronograma) ──────────────────────────── -->
 <div class="tooltip" id="tooltip">
@@ -222,6 +227,9 @@
 <script src="funcionalidades.js"></script>
 <script src="perfil.js"></script>
 <script src="calendario.js"></script>
+<script src="../legal/legal-defaults.js"></script>
+<script src="../legal/legal.js"></script>
+<script src="termos.js"></script>
 
 <script>
 /* ─── BOAS-VINDAS ────────────────────────────────────── */
@@ -273,6 +281,7 @@ const sectionInits = {
   'diario-atividades':      initDiarioAtividades,
   financeiro:               initFinanceiro,
   funcionalidades:          initFuncionalidades,
+  termos:                   initTermos,
 };
 const initialized = {};
 
@@ -296,7 +305,7 @@ document.querySelectorAll('.nav-item[data-section]').forEach(a => {
   });
 });
 
-showSection('sobre');
+showSection(sectionInits[location.hash.slice(1)] ? location.hash.slice(1) : 'sobre');
 </script>
 </body>
 </html>

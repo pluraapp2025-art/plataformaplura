@@ -100,7 +100,7 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
 });
 
 /* ─── RECUPERAR SENHA ───────────────────────────────────── */
-document.getElementById('recoverLink').addEventListener('click', e => {
+document.getElementById('recoverLink')?.addEventListener('click', e => {
   e.preventDefault();
   alert('Para recuperar sua senha, entre em contato com o administrador do sistema.\n\nE-mail: marcos.lucas.ti@gmail.com');
 });

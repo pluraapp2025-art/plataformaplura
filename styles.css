@@ -4431,3 +4431,276 @@ footer {
   color: var(--text3);
 }
 
+
+/* ════════════════════════════════════════════════════════════
+   DOCUMENTOS LEGAIS · RODAPÉ INSTITUCIONAL · COOKIES
+   ════════════════════════════════════════════════════════════ */
+
+/* ─── Rodapé institucional ────────────────────────────── */
+footer.site-footer {
+  display: block;
+  padding: 2.5rem 2.5rem 0;
+  font-size: 13px;
+  color: var(--text2);
+  background: var(--bg2);
+  border-top: 3px solid var(--accent);
+  text-align: left;
+}
+.site-footer-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1.2fr;
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+.site-footer-logo {
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--accent);
+  letter-spacing: 0.02em;
+  margin-bottom: 0.6rem;
+}
+.site-footer-brand p { max-width: 32ch; line-height: 1.6; }
+.site-footer-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 13.5px;
+  color: var(--text);
+  margin-bottom: 0.75rem;
+}
+.site-footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.55rem; }
+.site-footer a { color: var(--text2); text-decoration: none; transition: color 0.15s; }
+.site-footer a:hover,
+.site-footer a:focus-visible { color: var(--text); text-decoration: underline; }
+.site-footer-contact li { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.site-footer-contact svg { flex-shrink: 0; color: var(--text3); }
+.site-footer-muted { color: var(--text3); font-size: 11.5px; }
+.site-footer-bottom {
+  border-top: 1px solid var(--border);
+  padding: 1rem 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  font-size: 11.5px;
+  color: var(--text3);
+  text-align: center;
+}
+@media (max-width: 768px) {
+  footer.site-footer { padding: 2rem 1.5rem 0; }
+  .site-footer-grid { grid-template-columns: 1fr 1fr; }
+  .site-footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  footer.site-footer { padding: 1.75rem 1rem 0; flex-direction: initial; text-align: left; }
+  .site-footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+
+/* ─── Aviso legal no login ────────────────────────────── */
+.login-legal {
+  font-size: 11.5px;
+  color: var(--text3);
+  line-height: 1.55;
+  text-align: center;
+}
+.login-legal a { color: var(--text2); }
+.login-legal a:hover { color: var(--accent); }
+
+/* ─── Banner de cookies ───────────────────────────────── */
+.cookie-banner {
+  position: fixed;
+  left: 1rem; right: 1rem; bottom: 1rem;
+  z-index: 9000;
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  box-shadow: var(--modal-shadow);
+  font-size: 13px;
+}
+.cookie-banner-text p { color: var(--text2); margin-top: 0.2rem; line-height: 1.55; }
+.cookie-banner a, .cookie-modal a { color: var(--accent); }
+.cookie-banner-actions { display: flex; gap: 0.5rem; flex-shrink: 0; flex-wrap: wrap; justify-content: flex-end; }
+@media (max-width: 760px) {
+  .cookie-banner { flex-direction: column; align-items: stretch; }
+  .cookie-banner-actions { justify-content: stretch; }
+  .cookie-banner-actions .cookie-btn { flex: 1; }
+}
+
+.cookie-btn, .lg-btn {
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  border-radius: 6px;
+  padding: 0.5rem 0.95rem;
+  cursor: pointer;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, opacity 0.15s;
+}
+.cookie-btn:hover, .lg-btn:hover { background: var(--bg3); }
+.cookie-btn--primary, .lg-btn--primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+.cookie-btn--primary:hover, .lg-btn--primary:hover { background: var(--accent); opacity: 0.85; }
+.cookie-btn:focus-visible, .lg-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ─── Modal "Gerenciar cookies" ───────────────────────── */
+.cookie-modal-overlay {
+  position: fixed; inset: 0;
+  z-index: 9100;
+  background: rgba(0,0,0,0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.cookie-modal-overlay.open { display: flex; }
+.cookie-modal {
+  width: min(560px, 100%);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg2);
+  color: var(--text);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  box-shadow: var(--modal-shadow);
+  font-size: 13px;
+}
+.cookie-modal-hdr {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.cookie-modal-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; }
+.cookie-modal-close {
+  background: none; border: none; color: var(--text2); cursor: pointer; font-size: 15px; padding: 0.25rem;
+}
+.cookie-modal-close:hover { color: var(--text); }
+.cookie-modal-body { padding: 1rem 1.25rem; overflow-y: auto; display: flex; flex-direction: column; gap: 0.75rem; }
+.cookie-modal-intro { color: var(--text2); line-height: 1.6; }
+.cookie-cat { border: 1px solid var(--border); border-radius: 8px; padding: 0.75rem 0.9rem; background: var(--bg3); }
+.cookie-cat p { color: var(--text2); margin-top: 0.3rem; line-height: 1.55; font-size: 12.5px; }
+.cookie-cat-hdr { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.cookie-cat-name { font-weight: 600; }
+.cookie-cat-always { font-size: 11.5px; color: var(--accent); font-weight: 600; }
+.cookie-modal-footer {
+  display: flex; gap: 0.5rem; justify-content: flex-end; flex-wrap: wrap;
+  padding: 0.9rem 1.25rem;
+  border-top: 1px solid var(--border);
+}
+.cookie-switch { position: relative; display: inline-block; width: 38px; height: 22px; flex-shrink: 0; cursor: pointer; }
+.cookie-switch input { position: absolute; opacity: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.cookie-switch span {
+  position: absolute; inset: 0; border-radius: 22px;
+  background: var(--bg4); border: 1px solid var(--border2);
+  transition: background 0.15s;
+  pointer-events: none;
+}
+.cookie-switch span::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--text2); transition: transform 0.15s, background 0.15s;
+}
+.cookie-switch input:checked + span { background: var(--accent); border-color: var(--accent); }
+.cookie-switch input:checked + span::after { transform: translateX(16px); background: #fff; }
+.cookie-switch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ─── Página pública do documento ─────────────────────── */
+.lg-home-link { color: inherit; text-decoration: none; }
+.lg-page { max-width: 860px; margin: 0 auto; padding: 1.75rem 1.5rem 3rem; }
+.lg-back {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 12.5px; color: var(--text2); text-decoration: none; margin-bottom: 1.25rem;
+}
+.lg-back:hover { color: var(--text); }
+.lg-doc-hdr { border-bottom: 1px solid var(--border); padding-bottom: 1.25rem; margin-bottom: 1.5rem; }
+.lg-title {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2.1rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.35rem;
+}
+.lg-updated { font-size: 12.5px; color: var(--text3); }
+.lg-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+.lg-loading { color: var(--text3); padding: 2rem 0; }
+.lg-badge {
+  display: inline-block; margin-left: 0.4rem;
+  font-size: 10.5px; font-weight: 600; letter-spacing: 0.02em;
+  padding: 2px 8px; border-radius: 999px;
+  background: var(--bg4); color: var(--text2);
+}
+
+.lg-toc {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 2rem;
+}
+.lg-toc summary { cursor: pointer; font-weight: 600; font-family: 'Syne', sans-serif; }
+.lg-toc ol { list-style: none; margin-top: 0.6rem; display: grid; gap: 0.3rem; }
+.lg-toc a { color: var(--text2); text-decoration: none; font-size: 13px; }
+.lg-toc a:hover { color: var(--accent); }
+
+/* Tipografia do documento (página pública e editor) */
+.lg-body { font-size: 14.5px; line-height: 1.75; color: var(--text); }
+.lg-body > * + * { margin-top: 0.85rem; }
+.lg-body h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  margin-top: 2.1rem;
+  padding-top: 0.5rem;
+  scroll-margin-top: 1rem;
+}
+.lg-body h3 { font-size: 0.98rem; font-weight: 600; margin-top: 1.4rem; }
+.lg-body strong { font-weight: 600; }
+.lg-body ul, .lg-body ol { padding-left: 1.4rem; display: grid; gap: 0.45rem; }
+.lg-body .lg-indent, .lg-body blockquote { padding-left: 1.5rem; }
+.lg-body a { color: var(--accent); word-break: break-word; }
+
+/* ─── Área "Termos e Condições" (painel) ──────────────── */
+.lg-admin-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.lg-admin-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+.lg-admin-bar {
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+.lg-admin-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.05rem; }
+.lg-admin-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.lg-toolbar { border-bottom: 1px solid var(--border); }
+.lg-toolbar[hidden] { display: none; }
+.lg-title-field { display: flex; flex-direction: column; gap: 0.35rem; padding: 0.9rem 1.25rem 0; }
+.lg-title-field[hidden] { display: none; }
+.lg-admin-body { padding: 1.25rem 1.5rem 2rem; max-height: 70vh; overflow-y: auto; outline: none; }
+.lg-admin-body.lg-editing { box-shadow: inset 0 0 0 2px var(--accent); background: var(--bg); }
+
+/* ─── Impressão ───────────────────────────────────────── */
+@media print {
+  header, .nav-bar, .lg-back, .lg-actions, .lg-toc, footer, .cookie-banner, .cookie-modal-overlay { display: none !important; }
+  body { background: #fff; color: #000; }
+  .lg-page { max-width: none; padding: 0; }
+  .lg-body, .lg-title { color: #000; }
+}

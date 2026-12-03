@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Plura | Termos e Condições</title>
+<link rel="icon" href="../plura.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script>
+  // aplica o tema salvo antes da renderização (evita "piscar")
+  document.documentElement.setAttribute('data-theme',
+    localStorage.getItem('plura-theme') ||
+    (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'));
+</script>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="header-eyebrow">Termos e Condições</div>
+    <div class="header-title"><a href="../index.html" class="lg-home-link">APP <span>PLURA</span></a></div>
+  </div>
+  <div style="display:flex; align-items:flex-start; gap:0.6rem;">
+    <button class="theme-toggle" id="themeToggle" title="Alternar modo claro/escuro" aria-label="Alternar tema"></button>
+  </div>
+</header>
+
+<nav class="nav-bar" id="lgTabs" aria-label="Documentos legais"></nav>
+
+<main class="lg-page">
+  <a href="../index.html" class="lg-back" id="lgBack">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+    Voltar
+  </a>
+
+  <article class="lg-doc" id="lgDoc" aria-live="polite">
+    <div class="lg-loading">Carregando documento…</div>
+  </article>
+</main>
+
+<footer data-plura-footer data-home="../index.html"></footer>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+<script src="legal-defaults.js"></script>
+<script src="../legal/legal.js"></script>
+<script>
+(function () {
+  const L = window.PluraLegal;
+  const params = new URLSearchParams(location.search);
+  const valid = L.DOCS.map(d => d.slug);
+  const slug = valid.includes(params.get('doc')) ? params.get('doc') : 'termos-de-uso';
+
+  /* Abas entre os 3 documentos */
+  document.getElementById('lgTabs').innerHTML = L.DOCS.map(d =>
+    `<a class="nav-item${d.slug === slug ? ' active' : ''}" href="documento.html?doc=${d.slug}"
+        ${d.slug === slug ? 'aria-current="page"' : ''}>${d.label}</a>`).join('');
+
+  /* Voltar: volta à página de origem do próprio site, se houver */
+  const back = document.getElementById('lgBack');
+  try {
+    const ref = document.referrer && new URL(document.referrer);
+    if (ref && ref.origin === location.origin && !/\/legal\/documento\.html/.test(ref.pathname)) {
+      back.href = document.referrer;
+    }
+  } catch (_) {}
+
+  /* Documento */
+  L.loadDoc(slug).then(doc => {
+    const art = document.getElementById('lgDoc');
+    if (!doc) { art.innerHTML = '<p>Documento não encontrado.</p>'; return; }
+    document.title = 'Plura | ' + doc.titulo;
+
+    const body = document.createElement('div');
+    body.className = 'lg-body';
+    body.innerHTML = doc.html;
+
+    // Índice gerado a partir dos títulos de seção (h2)
+    const heads = Array.from(body.querySelectorAll('h2'));
+    heads.forEach((h, i) => { h.id = 'secao-' + (i + 1); });
+    const toc = heads.length ? `
+      <details class="lg-toc" open>
+        <summary>Índice</summary>
+        <ol>${heads.map(h => `<li><a href="#${h.id}">${L.esc(h.textContent)}</a></li>`).join('')}</ol>
+      </details>` : '';
+
+    art.innerHTML = `
+      <div class="lg-doc-hdr">
+        <div class="section-tag">Plataforma PLURA</div>
+        <h1 class="lg-title">${L.esc(doc.titulo)}</h1>
+        ${doc.atualizadoEm ? `<div class="lg-updated">Última atualização em ${L.esc(doc.atualizadoEm)}</div>` : ''}
+        <div class="lg-actions">
+          <button type="button" class="lg-btn" id="lgPrint">Imprimir / salvar PDF</button>
+          ${slug === 'politica-de-cookies' ? '<button type="button" class="lg-btn" data-cookie-settings>Gerenciar cookies</button>' : ''}
+        </div>
+      </div>
+      ${toc}`;
+    art.appendChild(body);
+    document.getElementById('lgPrint').addEventListener('click', () => window.print());
+    if (location.hash) {
+      const t = document.getElementById(location.hash.slice(1));
+      if (t) t.scrollIntoView();
+    }
+  });
+
+  /* Tema */
+  const ICON_DARK  = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+  const ICON_LIGHT = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>';
+  const tbtn = document.getElementById('themeToggle');
+  function applyTheme(t) {
+    document.documentElement.setAttribute('data-theme', t);
+    tbtn.innerHTML = t === 'light' ? ICON_DARK : ICON_LIGHT;
+    tbtn.title = t === 'light' ? 'Modo escuro' : 'Modo claro';
+    localStorage.setItem('plura-theme', t);
+  }
+  applyTheme(document.documentElement.getAttribute('data-theme'));
+  tbtn.addEventListener('click', () =>
+    applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'));
+})();
+</script>
+</body>
+</html>
